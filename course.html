@@ -1,0 +1,419 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Course Registration Portal</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background: #fff0f5;
+    color: #713b52;
+}
+
+/* Navigation */
+nav {
+    background: #f7b6ce;
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+    color: #8e3159;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: #713b52;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+nav ul li a:hover {
+    color: white;
+}
+
+/* Pages */
+.page {
+    display: none;
+    min-height: 85vh;
+    padding: 55px 8%;
+}
+
+.page.active {
+    display: block;
+}
+
+/* Home */
+.home {
+    text-align: center;
+    padding-top: 100px;
+}
+
+.home h1 {
+    font-size: 45px;
+    color: #b34475;
+    margin-bottom: 20px;
+}
+
+.home p {
+    font-size: 18px;
+    margin-bottom: 30px;
+}
+
+/* Buttons */
+.btn {
+    background: #e77ca7;
+    color: white;
+    border: none;
+    padding: 13px 25px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 16px;
+    margin: 8px;
+}
+
+.btn:hover {
+    background: #bd4d7d;
+}
+
+/* Courses */
+.heading {
+    text-align: center;
+    color: #b34475;
+    margin-bottom: 35px;
+    font-size: 32px;
+}
+
+.course-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+}
+
+.course-card {
+    background: white;
+    padding: 30px 20px;
+    text-align: center;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px #e9a6c0;
+    transition: 0.3s;
+}
+
+.course-card:hover {
+    transform: translateY(-8px);
+}
+
+.course-card h3 {
+    color: #bd4d7d;
+    margin-bottom: 15px;
+}
+
+.course-card p {
+    margin-bottom: 15px;
+}
+
+/* Registration */
+.form-box {
+    max-width: 550px;
+    margin: auto;
+    background: white;
+    padding: 35px;
+    border-radius: 18px;
+    box-shadow: 0 4px 15px #e9a6c0;
+}
+
+.form-box input,
+.form-box select,
+.form-box textarea {
+    width: 100%;
+    padding: 13px;
+    margin: 10px 0;
+    border: 1px solid #e9a6c0;
+    border-radius: 8px;
+    outline: none;
+}
+
+.form-box input:focus,
+.form-box select:focus,
+.form-box textarea:focus {
+    border-color: #d85e91;
+}
+
+/* Contact */
+.contact-box {
+    text-align: center;
+    background: white;
+    max-width: 600px;
+    margin: auto;
+    padding: 40px;
+    border-radius: 18px;
+    box-shadow: 0 4px 15px #e9a6c0;
+    line-height: 2.2;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    background: #f7b6ce;
+    padding: 20px;
+    color: #713b52;
+}
+
+@media(max-width:600px) {
+    nav {
+        justify-content: center;
+        gap: 15px;
+    }
+
+    nav ul {
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .home h1 {
+        font-size: 32px;
+    }
+
+    .page {
+        padding: 35px 5%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Navigation Bar -->
+<nav>
+    <div class="logo">🌸 Course Portal</div>
+
+    <ul>
+        <li><a onclick="showPage('home')">Home</a></li>
+        <li><a onclick="showPage('courses')">Courses</a></li>
+        <li><a onclick="showPage('register')">Register</a></li>
+        <li><a onclick="showPage('contact')">Contact</a></li>
+    </ul>
+</nav>
+
+<!-- PAGE 1: HOME -->
+<section id="home" class="page active home">
+
+    <h1>Welcome to Course Registration Portal</h1>
+
+    <p>
+        Start Your Learning Journey With Us! 💗
+        <br>
+        Explore new skills and build your bright future.
+    </p>
+
+    <button class="btn" onclick="showPage('courses')">
+        Explore Courses
+    </button>
+
+    <button class="btn" onclick="showPage('register')">
+        Register Now
+    </button>
+
+</section>
+
+<!-- PAGE 2: COURSES -->
+<section id="courses" class="page">
+
+    <h2 class="heading">Our Popular Courses 🌷</h2>
+
+    <div class="course-container">
+
+        <div class="course-card">
+            <h3>💻 Web Development</h3>
+            <p>Learn HTML, CSS and JavaScript.</p>
+            <p><b>Duration:</b> 3 Months</p>
+            <button class="btn" onclick="selectCourse('Web Development')">
+                Select Course
+            </button>
+        </div>
+
+        <div class="course-card">
+            <h3>🐍 Python Programming</h3>
+            <p>Learn Python from Basic to Advanced.</p>
+            <p><b>Duration:</b> 2 Months</p>
+            <button class="btn" onclick="selectCourse('Python Programming')">
+                Select Course
+            </button>
+        </div>
+
+        <div class="course-card">
+            <h3>📊 Data Science</h3>
+            <p>Learn data analysis and visualization.</p>
+            <p><b>Duration:</b> 4 Months</p>
+            <button class="btn" onclick="selectCourse('Data Science')">
+                Select Course
+            </button>
+        </div>
+
+        <div class="course-card">
+            <h3>🎨 UI/UX Design</h3>
+            <p>Learn creative website and app design.</p>
+            <p><b>Duration:</b> 2 Months</p>
+            <button class="btn" onclick="selectCourse('UI/UX Design')">
+                Select Course
+            </button>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- PAGE 3: REGISTRATION -->
+<section id="register" class="page">
+
+    <h2 class="heading">Student Registration Form 💗</h2>
+
+    <div class="form-box">
+
+        <form id="registrationForm">
+
+            <input type="text" id="name"
+            placeholder="Enter Your Full Name" required>
+
+            <input type="email" id="email"
+            placeholder="Enter Your Email" required>
+
+            <input type="tel" id="phone"
+            placeholder="Enter Your Phone Number"
+            pattern="[0-9]{10}" required>
+
+            <select id="course" required>
+                <option value="">Select Your Course</option>
+                <option>Web Development</option>
+                <option>Python Programming</option>
+                <option>Data Science</option>
+                <option>UI/UX Design</option>
+            </select>
+
+            <select id="education" required>
+                <option value="">Select Education</option>
+                <option>School Student</option>
+                <option>College Student</option>
+                <option>Graduate</option>
+                <option>Other</option>
+            </select>
+
+            <textarea id="message"
+            placeholder="Why do you want to join?"
+            rows="4"></textarea>
+
+            <button type="submit" class="btn">
+                Submit Registration
+            </button>
+
+            <button type="reset" class="btn">
+                Reset
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+<!-- PAGE 4: CONTACT -->
+<section id="contact" class="page">
+
+    <h2 class="heading">Contact Us 🌸</h2>
+
+    <div class="contact-box">
+
+        <h2>We Are Happy To Help You!</h2>
+
+        <p>📧 Email: courseportal@gmail.com</p>
+
+        <p>📞 Phone: +91 9876543210</p>
+
+        <p>📍 Address: Chennai, Tamil Nadu</p>
+
+        <p>🕒 Working Hours: 9 AM - 5 PM</p>
+
+        <button class="btn" onclick="showPage('home')">
+            Back To Home
+        </button>
+
+    </div>
+
+</section>
+
+<!-- Footer -->
+<footer>
+    <p>© 2026 Course Registration Portal | Made with 💗</p>
+</footer>
+
+<script>
+
+// PAGE NAVIGATION
+function showPage(pageId) {
+
+    let pages = document.querySelectorAll('.page');
+
+    pages.forEach(function(page) {
+        page.classList.remove('active');
+    });
+
+    document.getElementById(pageId).classList.add('active');
+
+    window.scrollTo(0, 0);
+}
+
+// COURSE SELECTION
+function selectCourse(courseName) {
+
+    document.getElementById('course').value = courseName;
+
+    showPage('register');
+
+}
+
+// REGISTRATION FORM
+document.getElementById('registrationForm')
+.addEventListener('submit', function(event) {
+
+    event.preventDefault();
+
+    let name = document.getElementById('name').value;
+    let email = document.getElementById('email').value;
+    let course = document.getElementById('course').value;
+
+    alert(
+        "Registration Successful! 💗\n\n" +
+        "Student Name: " + name +
+        "\nEmail: " + email +
+        "\nCourse: " + course
+    );
+
+    this.reset();
+
+});
+
+</script>
+
+</body>
+</html>
